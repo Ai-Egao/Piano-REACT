@@ -1,0 +1,23 @@
+{
+  "name": "piano",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+"neu:dev": "concurrently -k \"vite\" \"npx wait-on http://localhost:5173 -t 10000 && neu run\"",
+    "neu:build": "vite build && neu build"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.2.1",
+    "vite": "^5.4.8",
+    "wait-on": "^9.0.10"
+  }
+}

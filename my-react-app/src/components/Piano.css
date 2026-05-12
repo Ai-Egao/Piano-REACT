@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0E0B1A 0%, #140c5a 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.piano-title {
+  color: #fff;
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin-top: 10px;
+}
+
+.piano-subtitle {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: normal;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  margin-bottom: 20px;
+  margin-top: 0;
+  opacity: 0.8;
+}
+
+.piano-container {
+  background: #2c3e50;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.piano {
+  display: flex;
+  position: relative;
+  background: #34495e;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* White Keys */
+.key.white {
+  width: 60px;
+  height: 200px;
+  background: linear-gradient(to bottom, #fff 0%, #f8f9fa 100%);
+  border: 1px solid #ddd;
+  border-radius: 0 0 5px 5px;
+  margin: 0 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  font-weight: bold;
+  color: #333;
+  transition: all 0.1s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.key.white:hover {
+  background: linear-gradient(to bottom, #e9ecef 0%, #dee2e6 100%);
+  transform: translateY(2px);
+}
+
+.key.white:active,
+.key.white.pressed {
+  background: linear-gradient(to bottom, #ced4da 0%, #adb5bd 100%);
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Black Keys */
+.key.black {
+  width: 40px;
+  height: 120px;
+  background: linear-gradient(to bottom, #2c3e50 0%, #1a252f 100%);
+  border: 1px solid #1a252f;
+  border-radius: 0 0 3px 3px;
+  position: absolute;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  font-weight: bold;
+  color: #fff;
+  transition: all 0.1s ease;
+  z-index: 2;
+}
+
+.key.black:hover {
+  background: linear-gradient(to bottom, #34495e 0%, #2c3e50 100%);
+  transform: translateY(2px);
+}
+
+.key.black:active,
+.key.black.pressed {
+  background: linear-gradient(to bottom, #1a252f 0%, #0f1419 100%);
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Position Black Keys */
+#gb3 { left: 45px; }
+#ab3 { left: 105px; }
+#cb4 { left: 225px; }
+#db4 { left: 285px; }
+#fb4 { left: 405px; }
+#gb4 { left: 465px; }
+#ab4 { left: 525px; }
+#cb5 { left: 645px; }
+#db5 { left: 705px; }
+
+/* Keyboard Legend */
+.keyboard-legend {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 800px;
+  width: 100%;
+}
+
+.keyboard-legend h3 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.legend-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.legend-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+.legend-section h4 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.key-mappings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.key-mapping {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  border-radius: 5px;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.key-mapping:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .piano-container {
+    padding: 10px;
+    transform: scale(0.8);
+  }
+
+  .key.white {
+    width: 40px;
+    height: 150px;
+  }
+
+  .key.black {
+    width: 30px;
+    height: 90px;
+  }
+
+  .piano-title {
+    font-size: 2rem;
+  }
+
+  .legend-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .legend-section {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .piano-container {
+    transform: scale(0.6);
+  }
+
+  .piano-title {
+    font-size: 1.5rem;
+  }
+
+  .keyboard-legend {
+    padding: 15px;
+  }
+}

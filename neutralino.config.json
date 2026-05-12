@@ -1,0 +1,24 @@
+{
+  "applicationId": "js.neutralino.piano",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "port": 5174,
+  "url": "http://localhost:5173",
+  "modes": {
+    "window": {
+      "title": "Piano",
+      "width": 1200,
+      "height": 800,
+      "resizable": true
+    }
+  },
+  "cli": {
+    "binaryName": "piano",
+    "resourcesPath": "/dist/",
+    "extensionsPath": "/extensions/",
+    "frontendLibrary": {
+      "patchFile": "/index.html",
+      "devUrl": "http://localhost:5173"
+    }
+  }
+}
